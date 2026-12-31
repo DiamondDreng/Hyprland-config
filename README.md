@@ -1,34 +1,44 @@
-# HyprlandConfig
+# Hyprland-config
 
-My Hyprland (Lua config) desktop on Arch / CachyOS, 2 monitors (HDMI-A-1 + DP-1, 2560x1440@144).
+Hyprland (Lua config) desktop for Arch Linux and CachyOS: Waybar, Wofi, Mako, Hyprlock/Hypridle, Alacritty, fish, plus live video wallpapers.
 
-```
-config/       -> copy each folder into ~/.config/  (hypr, waybar, wofi, alacritty, fastfetch,
-                 gtk-3.0, gtk-4.0, qt6ct, fish, btop, cachyos, cachyos-hello.json)
-wallpapers/   -> copy to ~/Videos/wallpapers/  (live wallpapers used by mpvpaper)
-```
+## Contents
 
-Paths in the configs use `~` so they work for any user. Personal-only items were removed or are marked below.
+| Path | Config for |
+|---|---|
+| `config/hypr/` | Hyprland (`hyprland.lua`), Hyprlock, Hypridle, wallpaper scripts |
+| `config/waybar/` | Waybar bar and power menu |
+| `config/wofi/` | Wofi launcher |
+| `config/alacritty/` | Alacritty terminal |
+| `config/fish/` | fish shell |
+| `config/fastfetch/` | fastfetch |
+| `config/btop/` | btop |
+| `config/gtk-3.0/`, `config/gtk-4.0/`, `config/qt6ct/` | Breeze dark GTK/Qt theme, cursor and icons |
+| `config/cachyos/`, `config/cachyos-hello.json` | CachyOS Hello settings (CachyOS only, optional) |
+| `wallpapers/` | Live wallpapers, used by `mpvpaper` |
 
 ## Install
 
+1. Install the packages for your distro (below).
+2. Copy the configs and wallpapers:
+
 ```sh
-git clone <this repo> && cd HyprlandConfig
+git clone https://github.com/DiamondDreng/Hyprland-config.git && cd Hyprland-config
 mkdir -p ~/.config ~/Videos/wallpapers
 cp -r config/{hypr,waybar,wofi,alacritty,fastfetch,gtk-3.0,gtk-4.0,qt6ct,fish,btop} ~/.config/
 cp -r wallpapers/. ~/Videos/wallpapers/
 chmod +x ~/.config/hypr/*.sh
-# qt6ct does not expand "~" in color_scheme_path, so write the real path:
+# qt6ct needs an absolute path for its color scheme:
 sed -i "s|^color_scheme_path=~|color_scheme_path=$HOME|" ~/.config/qt6ct/qt6ct.conf
 ```
 
-`config/cachyos` and `config/cachyos-hello.json` (CachyOS Hello / cachyos-pi state) are only relevant on CachyOS and can be skipped.
+3. Log in to Hyprland.
 
-## Packages (Arch Linux)
+## Packages
 
-### Arch Linux (official repos + AUR)
+### Arch Linux
 
-Official repos (`pacman -S`):
+Official repos:
 
 ```sh
 sudo pacman -S --needed \
@@ -42,17 +52,17 @@ sudo pacman -S --needed \
   fish fastfetch btop flatpak
 ```
 
-AUR (`yay -S` / `paru -S`), not in the official Arch repos:
+AUR (`yay -S` / `paru -S`):
 
-| Package | Used for |
-|---|---|
-| `mpvpaper` | live video wallpapers (`random-wallpaper.sh`) |
-| `fish-pure-prompt` | fish prompt (`pure_*` settings in `fish_variables`) |
-| `fish-autopair` | fish bracket/quote autopair |
+```sh
+yay -S mpvpaper fish-pure-prompt fish-autopair
+```
 
-### CachyOS (one command, no AUR)
+`config.fish` sources `cachyos-fish-config`, which only exists on CachyOS. On Arch, delete the first line of `~/.config/fish/config.fish`.
 
-`mpvpaper`, `fish-pure-prompt` and `fish-autopair` are in the CachyOS repos, so everything installs with pacman. `cachyos-fish-config` (sourced by `config.fish`) is included:
+### CachyOS
+
+Everything is in the CachyOS repos, no AUR needed:
 
 ```sh
 sudo pacman -S --needed \
@@ -68,31 +78,35 @@ sudo pacman -S --needed \
 
 ### Both
 
-Flatpak: `flatpak install flathub dev.vencord.Vesktop` (Discord client, autostarted by `hyprland.lua`).
+Vesktop (autostarted by `hyprland.lua`):
 
-Outside pacman:
-- `uv` (https://docs.astral.sh/uv/): `fish/conf.d/uv.env.fish` sources `~/.local/bin/env.fish`, which `uv` creates. Skip if you don't use it.
+```sh
+flatpak install flathub dev.vencord.Vesktop
+```
 
-### What needs what
+Optional: [`uv`](https://docs.astral.sh/uv/), sourced by `fish/conf.d/uv.env.fish`.
+
+### What uses what
 
 | Config | Packages |
 |---|---|
-| `hypr/hyprland.lua` | `hyprland`, `hyprpolkitagent`, `xdg-desktop-portal-hyprland`, `waybar`, `mako`, `hypridle`, `cliphist` + `wl-clipboard`, `wofi`, `alacritty`, `dolphin`, `firefox`, `grim` + `slurp`, `brightnessctl`, `playerctl`, `wireplumber` (`wpctl`), `easyeffects`, Vesktop (flatpak). Optional: `hyprshutdown` (official repos, included above) for a clean exit on `SUPER+M`; without it the bind falls back to `hyprctl`. |
-| `hypr/random-wallpaper.sh`, `fullscreen-pause-wallpaper.sh` | `mpvpaper` (AUR on Arch), `mpv`, `socat`. Wallpapers are picked from `~/Videos/wallpapers` (`.mp4/.webm/.gif/.mkv`). Monitor names `HDMI-A-1` / `DP-1` are hardcoded. |
+| `hypr/hyprland.lua` | `hyprland`, `hyprpolkitagent`, `xdg-desktop-portal-hyprland`, `waybar`, `mako`, `hypridle`, `cliphist`, `wl-clipboard`, `wofi`, `alacritty`, `dolphin`, `firefox`, `grim`, `slurp`, `brightnessctl`, `playerctl`, `wireplumber`, `easyeffects`, Vesktop; `hyprshutdown` (optional, clean exit on `SUPER+M`) |
+| `hypr/random-wallpaper.sh`, `hypr/fullscreen-pause-wallpaper.sh` | `mpvpaper`, `mpv`, `socat` |
 | `hypr/hyprlock.conf` | `hyprlock`, `ttf-jetbrains-mono-nerd` |
 | `hypr/hypridle.conf` | `hypridle`, `brightnessctl` |
-| `waybar/` | `waybar`, `pavucontrol`, `playerctl`, `ttf-jetbrains-mono-nerd`, `awesome-terminal-fonts` (FontAwesome) |
+| `waybar/` | `waybar`, `pavucontrol`, `playerctl`, `ttf-jetbrains-mono-nerd`, `awesome-terminal-fonts` |
 | `wofi/` | `wofi` |
-| `alacritty/` | `alacritty` (font `monospace`) |
-| `gtk-3.0`, `gtk-4.0`, `qt6ct` | `breeze`, `breeze-gtk`, `breeze-icons`, `kde-gtk-config`, `qt6ct`, `noto-fonts` |
+| `alacritty/` | `alacritty` |
+| `gtk-3.0/`, `gtk-4.0/`, `qt6ct/` | `breeze`, `breeze-gtk`, `breeze-icons`, `kde-gtk-config`, `qt6ct`, `noto-fonts`, `ocean-sound-theme` |
 | `fastfetch/` | `fastfetch` |
-| `fish/` | `fish`, `fish-pure-prompt` (AUR on Arch), `fish-autopair` (AUR on Arch); `config.fish` sources `cachyos-fish-config` (CachyOS only: remove that line on plain Arch) |
+| `fish/` | `fish`, `fish-pure-prompt`, `fish-autopair`, `cachyos-fish-config` (CachyOS) |
 | `btop/` | `btop` |
 
-## Things to adjust on your machine
+## Usage notes
 
-- **Monitors**: `hyprland.lua` hardcodes `HDMI-A-1` (left) and `DP-1` (right) at 2560x1440@144. Run `hyprctl monitors` and edit, and edit the two names in `random-wallpaper.sh`.
-- **Waybar temperatures**: the CPU module reads the `coretemp` hwmon (Intel) and the GPU module reads the `gigabyte_wmi` hwmon (Gigabyte board sensor), so they show nothing on other hardware. Edit `custom/cpu-temp` / `custom/gpu` in `waybar/config.jsonc`.
-- **Autostart** in `hyprland.lua`: `easyeffects` and Vesktop are personal apps; remove them if you don't want them. `hypr/hyprland.conf` is a leftover `exec-once` for `asm-gui` (Arctis Sound Manager) and is not used by the Lua config.
-- **fish**: the tailscale/qBittorrent aliases and my personal AI/bot helper functions were removed. **PATH**: `~/.local/bin` and `~/.npm-global/bin` are added in `config.fish` (previously stored in `fish_variables`).
-- Cursor theme `breeze_cursors` is set in `hyprland.lua` and GTK; it ships with `breeze`.
+- **Wallpapers**: `random-wallpaper.sh` picks a random `.mp4`, `.webm`, `.gif` or `.mkv` from `~/Videos/wallpapers` at login and plays it on both monitors; `fullscreen-pause-wallpaper.sh` pauses it while a window is fullscreen. Add your own videos to that folder.
+- **Monitors**: `hyprland.lua` configures `HDMI-A-1` (left) and `DP-1` (right) at 2560x1440@144, and `random-wallpaper.sh` uses the same two names. Find yours with `hyprctl monitors` and edit both files.
+- **Waybar temperatures**: the CPU module reads the `coretemp` hwmon sensor and the GPU module reads `gigabyte_wmi`. Edit `custom/cpu-temp` and `custom/gpu` in `waybar/config.jsonc` for other hardware.
+- **Autostart**: `easyeffects` and Vesktop are started in `hyprland.lua`; remove those lines if you don't use them. `hypr/hyprland.conf` only autostarts `asm-gui` (Arctis Sound Manager).
+- **Keybinds**: see the `hl.bind` lines in `hyprland.lua` (`SUPER+Q` terminal, `SUPER+E` files, `SUPER+A` launcher, `SUPER+L` lock, `SUPER+F` Firefox, `SUPER+V` clipboard history, `SUPER+SHIFT+S` screenshot).
+- **fish**: `~/.local/bin` and `~/.npm-global/bin` are added to PATH; `waybar-restart` restarts Waybar.
