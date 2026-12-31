@@ -2,6 +2,8 @@
 
 Hyprland (Lua config) desktop for Arch Linux and CachyOS: Waybar, Wofi, Mako, Hyprlock/Hypridle, Alacritty, fish, plus live video wallpapers.
 
+![Screenshot](docs/screenshot.png)
+
 ## Contents
 
 | Path | Config for |
@@ -15,6 +17,7 @@ Hyprland (Lua config) desktop for Arch Linux and CachyOS: Waybar, Wofi, Mako, Hy
 | `config/btop/` | btop |
 | `config/gtk-3.0/`, `config/gtk-4.0/`, `config/qt6ct/` | Breeze dark GTK/Qt theme, cursor and icons |
 | `config/cachyos/`, `config/cachyos-hello.json` | CachyOS Hello settings (CachyOS only, optional) |
+| `docs/` | README screenshot |
 | `wallpapers/` | Live wallpapers, used by `mpvpaper` |
 
 ## Install
