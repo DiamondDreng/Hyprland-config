@@ -39,8 +39,8 @@ local menu = "wofi --show drun"
 --
 hl.on("hyprland.start", function ()
 hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
-hl.exec_cmd("/home/diamonddreng/.config/hypr/random-wallpaper.sh")
-hl.exec_cmd("/home/diamonddreng/.config/hypr/fullscreen-pause-wallpaper.sh")
+hl.exec_cmd("~/.config/hypr/random-wallpaper.sh")
+hl.exec_cmd("~/.config/hypr/fullscreen-pause-wallpaper.sh")
 hl.exec_cmd("waybar")
 hl.exec_cmd("mako")
 hl.exec_cmd("hypridle")
