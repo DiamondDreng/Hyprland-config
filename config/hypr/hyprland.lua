@@ -17,10 +17,10 @@ hl.monitor({
     scale    = "1",
 })
 
+
 ------------------
----------------------
+---- PROGRAMS ----
 ------------------
----------------------
 
 -- Set programs that you use
 local terminal = "alacritty"
