@@ -113,3 +113,7 @@ Optional: [`uv`](https://docs.astral.sh/uv/), sourced by `fish/conf.d/uv.env.fis
 - **Autostart**: `easyeffects` and Vesktop are started in `hyprland.lua`; remove those lines if you don't use them. `hypr/hyprland.conf` only autostarts `asm-gui` (Arctis Sound Manager).
 - **Keybinds**: see the `hl.bind` lines in `hyprland.lua` (`SUPER+Q` terminal, `SUPER+E` files, `SUPER+A` launcher, `SUPER+L` lock, `SUPER+F` Firefox, `SUPER+V` clipboard history, `SUPER+SHIFT+S` screenshot).
 - **fish**: `~/.local/bin` and `~/.npm-global/bin` are added to PATH; `waybar-restart` restarts Waybar.
+
+## License
+
+[MIT](LICENSE) for the configs and scripts. The videos in `wallpapers/` are third-party works and remain under their original creators' terms.
