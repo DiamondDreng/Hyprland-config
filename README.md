@@ -59,7 +59,7 @@ Outside pacman:
 | Config | Packages |
 |---|---|
 | `hypr/hyprland.lua` | `hyprland`, `hyprpolkitagent`, `xdg-desktop-portal-hyprland`, `waybar`, `mako`, `hypridle`, `cliphist` + `wl-clipboard`, `wofi`, `alacritty`, `dolphin`, `firefox`, `grim` + `slurp`, `brightnessctl`, `playerctl`, `wireplumber` (`wpctl`), `easyeffects`, Vesktop (flatpak). Optional: `hyprshutdown` (AUR) for a clean exit on `SUPER+M`; without it the bind falls back to `hyprctl`. |
-| `hypr/random-wallpaper.sh`, `fullscreen-pause-wallpaper.sh` | `mpvpaper`, `mpv`, `socat`. Wallpapers are picked from `~/Videos/wallpapers` (`.mp4/.webm/.gif` only, so the `.mkv` file is never chosen). Monitor names `HDMI-A-1` / `DP-1` are hardcoded. |
+| `hypr/random-wallpaper.sh`, `fullscreen-pause-wallpaper.sh` | `mpvpaper`, `mpv`, `socat`. Wallpapers are picked from `~/Videos/wallpapers` (`.mp4/.webm/.gif/.mkv`). Monitor names `HDMI-A-1` / `DP-1` are hardcoded. |
 | `hypr/hyprlock.conf` | `hyprlock`, `ttf-jetbrains-mono-nerd` |
 | `hypr/hypridle.conf` | `hypridle`, `brightnessctl` |
 | `waybar/` | `waybar`, `pavucontrol`, `playerctl`, `ttf-jetbrains-mono-nerd`, `awesome-terminal-fonts` (FontAwesome) |
@@ -75,6 +75,5 @@ Outside pacman:
 - **Monitors**: `hyprland.lua` hardcodes `HDMI-A-1` (left) and `DP-1` (right) at 2560x1440@144. Run `hyprctl monitors` and edit, and edit the two names in `random-wallpaper.sh`.
 - **Waybar temperatures**: the CPU module reads the `coretemp` hwmon (Intel) and the GPU module reads the `gigabyte_wmi` hwmon (Gigabyte board sensor), so they show nothing on other hardware. Edit `custom/cpu-temp` / `custom/gpu` in `waybar/config.jsonc`.
 - **Autostart** in `hyprland.lua`: `easyeffects` and Vesktop are personal apps; remove them if you don't want them. `hypr/hyprland.conf` is a leftover `exec-once` for `asm-gui` (Arctis Sound Manager) and is not used by the Lua config.
-- **fish personal items** (won't work without the same projects): `mirastart` / `mirastartlocal` aliases (`~/E/Projects/LocalAIIntelligence`), `hermes-up` (needs `~/basalt` and `hermes`), `lmclaude` (LM Studio + Claude CLI), `~/.lmstudio/bin` in PATH. The tailscale/qBittorrent aliases were removed.
-- **fish PATH**: `~/.local/bin` and `~/.npm-global/bin` are added in `config.fish` (previously stored in `fish_variables`).
+- **fish**: the tailscale/qBittorrent aliases and my personal AI/bot helper functions were removed. **PATH**: `~/.local/bin` and `~/.npm-global/bin` are added in `config.fish` (previously stored in `fish_variables`).
 - Cursor theme `breeze_cursors` is set in `hyprland.lua` and GTK; it ships with `breeze`.
