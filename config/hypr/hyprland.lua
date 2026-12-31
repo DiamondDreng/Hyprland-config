@@ -17,9 +17,9 @@ hl.monitor({
     scale    = "1",
 })
 
-
+------------------
 ---------------------
----- MY PROGRAMS ----
+------------------
 ---------------------
 
 -- Set programs that you use
@@ -47,7 +47,7 @@ hl.exec_cmd("hypridle")
 hl.exec_cmd("xdg-desktop-portal-hyprland")
 hl.exec_cmd("wl-paste --watch cliphist store")
 
--- Personal apps
+-- Optional apps
 hl.exec_cmd("sleep 3 && easyeffects --hide-window")
 hl.exec_cmd("sleep 3 && flatpak run dev.vencord.Vesktop")
 end)
