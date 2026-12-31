@@ -26,28 +26,47 @@ sed -i "s|^color_scheme_path=~|color_scheme_path=$HOME|" ~/.config/qt6ct/qt6ct.c
 
 ## Packages (Arch Linux)
 
+### Arch Linux (official repos + AUR)
+
 Official repos (`pacman -S`):
 
 ```sh
 sudo pacman -S --needed \
-  hyprland hyprlock hypridle hyprpolkitagent xdg-desktop-portal-hyprland \
+  hyprland hyprlock hypridle hyprpolkitagent xdg-desktop-portal-hyprland hyprshutdown \
   waybar mako wofi alacritty dolphin firefox \
   mpv socat \
   grim slurp wl-clipboard cliphist \
   brightnessctl playerctl wireplumber pipewire pipewire-pulse pavucontrol easyeffects \
   qt6ct breeze breeze-gtk breeze-icons kde-gtk-config \
-  ttf-jetbrains-mono-nerd awesome-terminal-fonts noto-fonts \
+  ttf-jetbrains-mono-nerd awesome-terminal-fonts noto-fonts ocean-sound-theme \
   fish fastfetch btop flatpak
 ```
 
-AUR (`yay -S` / `paru -S`). On CachyOS these come from its own repo, on plain Arch they are AUR:
+AUR (`yay -S` / `paru -S`), not in the official Arch repos:
 
 | Package | Used for |
 |---|---|
 | `mpvpaper` | live video wallpapers (`random-wallpaper.sh`) |
 | `fish-pure-prompt` | fish prompt (`pure_*` settings in `fish_variables`) |
 | `fish-autopair` | fish bracket/quote autopair |
-| `ocean-sound-theme` | GTK sound theme `ocean` (optional) |
+
+### CachyOS (one command, no AUR)
+
+`mpvpaper`, `fish-pure-prompt` and `fish-autopair` are in the CachyOS repos, so everything installs with pacman. `cachyos-fish-config` (sourced by `config.fish`) is included:
+
+```sh
+sudo pacman -S --needed \
+  hyprland hyprlock hypridle hyprpolkitagent xdg-desktop-portal-hyprland hyprshutdown \
+  waybar mako wofi alacritty dolphin firefox \
+  mpv socat mpvpaper \
+  grim slurp wl-clipboard cliphist \
+  brightnessctl playerctl wireplumber pipewire pipewire-pulse pavucontrol easyeffects \
+  qt6ct breeze breeze-gtk breeze-icons kde-gtk-config \
+  ttf-jetbrains-mono-nerd awesome-terminal-fonts noto-fonts ocean-sound-theme \
+  fish fish-pure-prompt fish-autopair cachyos-fish-config fastfetch btop flatpak
+```
+
+### Both
 
 Flatpak: `flatpak install flathub dev.vencord.Vesktop` (Discord client, autostarted by `hyprland.lua`).
 
@@ -58,8 +77,8 @@ Outside pacman:
 
 | Config | Packages |
 |---|---|
-| `hypr/hyprland.lua` | `hyprland`, `hyprpolkitagent`, `xdg-desktop-portal-hyprland`, `waybar`, `mako`, `hypridle`, `cliphist` + `wl-clipboard`, `wofi`, `alacritty`, `dolphin`, `firefox`, `grim` + `slurp`, `brightnessctl`, `playerctl`, `wireplumber` (`wpctl`), `easyeffects`, Vesktop (flatpak). Optional: `hyprshutdown` (AUR) for a clean exit on `SUPER+M`; without it the bind falls back to `hyprctl`. |
-| `hypr/random-wallpaper.sh`, `fullscreen-pause-wallpaper.sh` | `mpvpaper`, `mpv`, `socat`. Wallpapers are picked from `~/Videos/wallpapers` (`.mp4/.webm/.gif/.mkv`). Monitor names `HDMI-A-1` / `DP-1` are hardcoded. |
+| `hypr/hyprland.lua` | `hyprland`, `hyprpolkitagent`, `xdg-desktop-portal-hyprland`, `waybar`, `mako`, `hypridle`, `cliphist` + `wl-clipboard`, `wofi`, `alacritty`, `dolphin`, `firefox`, `grim` + `slurp`, `brightnessctl`, `playerctl`, `wireplumber` (`wpctl`), `easyeffects`, Vesktop (flatpak). Optional: `hyprshutdown` (official repos, included above) for a clean exit on `SUPER+M`; without it the bind falls back to `hyprctl`. |
+| `hypr/random-wallpaper.sh`, `fullscreen-pause-wallpaper.sh` | `mpvpaper` (AUR on Arch), `mpv`, `socat`. Wallpapers are picked from `~/Videos/wallpapers` (`.mp4/.webm/.gif/.mkv`). Monitor names `HDMI-A-1` / `DP-1` are hardcoded. |
 | `hypr/hyprlock.conf` | `hyprlock`, `ttf-jetbrains-mono-nerd` |
 | `hypr/hypridle.conf` | `hypridle`, `brightnessctl` |
 | `waybar/` | `waybar`, `pavucontrol`, `playerctl`, `ttf-jetbrains-mono-nerd`, `awesome-terminal-fonts` (FontAwesome) |
@@ -67,7 +86,7 @@ Outside pacman:
 | `alacritty/` | `alacritty` (font `monospace`) |
 | `gtk-3.0`, `gtk-4.0`, `qt6ct` | `breeze`, `breeze-gtk`, `breeze-icons`, `kde-gtk-config`, `qt6ct`, `noto-fonts` |
 | `fastfetch/` | `fastfetch` |
-| `fish/` | `fish`, `fish-pure-prompt`, `fish-autopair`; `config.fish` sources `cachyos-fish-config` (CachyOS only: remove that line on plain Arch) |
+| `fish/` | `fish`, `fish-pure-prompt` (AUR on Arch), `fish-autopair` (AUR on Arch); `config.fish` sources `cachyos-fish-config` (CachyOS only: remove that line on plain Arch) |
 | `btop/` | `btop` |
 
 ## Things to adjust on your machine
